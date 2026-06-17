@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GeoStruct Pro - 20 Essential Geotechnical Engineering Formulas</title>
+    
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Orbitron:wght@500;700;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: { ignoreHtmlClass: 'noscript', processHtmlClass: 'tex2jax_process' },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; font-size: 16px; transition: background-color 0.3s, color 0.3s; }
+        .font-tech { font-family: 'Orbitron', sans-serif; }
+        .mono-font { font-family: 'JetBrains Mono', monospace; }
+        
+        .theme-dark {
+            --bg-main: #020617; 
+            --bg-card: #0f172a; 
+            --bg-header: rgba(15, 23, 42, 0.95);
+            --border-color: #334155; 
+            --text-main: #f8fafc; 
+            --text-muted: #94a3b8;
+            --bg-input: #020617;
+            --accent-amber: #f59e0b;
+            --holo-glow: rgba(245, 158, 11, 0.4);
+        }
+        
+        .theme-light {
+            --bg-main: #f1f5f9; 
+            --bg-card: #ffffff; 
+            --bg-header: rgba(255, 255, 255, 0.95);
+            --border-color: #0f172a; 
+            --text-main: #0f172a; 
+            --text-muted: #334155;
+            --bg-input: #f8fafc;
+            --accent-amber: #d97706;
+            --holo-glow: rgba(217, 119, 6, 0.4);
+        }
+
+        /* HOLOGRAPHIC TOOLTIP & EFFECTS */
+        .holo-tooltip {
+            position: absolute;
+            background: rgba(15, 23, 42, 0.95);
+            border: 2px solid var(--accent-amber);
+            box-shadow: 0 0 20px var(--holo-glow), inset 0 0 10px rgba(245, 158, 11, 0.2);
+            color: #ffffff;
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            z-index: 500;
+            display: none;
+            pointer-events: none;
+            max-width: 280px;
+            backdrop-blur: md;
+        }
+
+        .glow-border { box-shadow: 0 0 15px rgba(245, 158, 11, 0.15); border: 2px solid var(--border-color); }
+        .drag-handle { cursor: move; user-select: none; }
+        
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        @keyframes technology-scanline { 0% { transform: translateY(-100%); } 100% { transform: translateY(100%); } }
+        @keyframes drift-slow-motion { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-10px) rotate(0.3deg); } }
+        .screensaver-grid { background-image: linear-gradient(rgba(245, 158, 11, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(245, 158, 11, 0.05) 1px, transparent 1px); background-size: 50px 50px; }
+        .sc-scanline-animation { animation: technology-scanline 7s linear infinite; }
+        .sc-drift-animation { animation: drift-slow-motion 5.5s ease-in-out infinite; }
+
+        @keyframes cat-blink-left { 0%, 45%, 55%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.1); } }
+        @keyframes cat-blink-right { 0%, 85%, 95%, 100% { transform: scaleY(1); } 90% { transform: scaleY(0.1); } }
+        @keyframes cat-ear-left { 0%, 45%, 55%, 100% { transform: rotate(-15deg); } 50% { transform: rotate(-35deg); } }
+        @keyframes cat-ear-right { 0%, 85%, 95%, 100% { transform: rotate(15deg); } 90% { transform: rotate(35deg); } }
+        
+        .cat-eye-anim-l { animation: cat-blink-left 3s infinite; }
+        .cat-eye-anim-r { animation: cat-blink-right 4s infinite; }
+        .cat-ear-anim-l { animation: cat-ear-left 3s infinite; transform-origin: bottom right; }
+        .cat-ear-anim-r { animation: cat-ear-right 4s infinite; transform-origin: bottom left; }
+    </style>
+</head>
+<body id="appBody" class="theme-dark bg-[var(--bg-main)] text-[var(--text-main)] p-4 md:p-6 min-h-screen flex flex-col justify-between overflow-x-hidden relative pb-24">
+
+    <div id="holoTooltipBox" class="holo-tooltip font-mono shadow-2xl"></div>
+
+    <div id="startupLoader" class="fixed inset-0 z-[9999] bg-[#020714] flex flex-col items-center justify-center overflow-hidden font-tech transition-all duration-700">
+        <div class="absolute inset-0 screensaver-grid opacity-50 pointer-events-none"></div>
+        <div class="absolute inset-x-0 h-1 bg-gradient-to-r from-transparent via-amber-500 to-transparent opacity-30 sc-scanline-animation pointer-events-none"></div>
+        
+        <div class="z-10 text-center sc-drift-animation flex flex-col items-center px-6">
+            <div class="relative w-[120px] h-[100px] mb-4 flex items-center justify-center drop-shadow-[0_5px_15px_rgba(245,158,11,0.5)] z-20">
+                <div class="cat-ear-anim-l absolute top-0 left-2 w-[40px] h-[40px] bg-slate-900 border-2 border-amber-400 rounded-tl-3xl z-0"></div>
+                <div class="cat-ear-anim-r absolute top-0 right-2 w-[40px] h-[40px] bg-slate-900 border-2 border-amber-400 rounded-tr-3xl z-0"></div>
+                <div class="relative w-[100px] h-[80px] bg-slate-900 rounded-[45%] flex flex-col items-center justify-center border-[3px] border-amber-400 z-10 overflow-visible shadow-[inset_0_0_15px_rgba(245,158,11,0.3)]">
+                    <div class="flex justify-between w-[60px] relative top-[5px]">
+                        <div class="w-[20px] h-[24px] bg-slate-950 rounded-[45%] flex items-center justify-center border border-amber-500/50">
+                            <div class="cat-eye-anim-l w-[8px] h-[12px] bg-amber-400 rounded-full shadow-[0_0_8px_rgba(245,158,11,0.8)]"></div>
+                        </div>
+                        <div class="w-[20px] h-[24px] bg-slate-950 rounded-[45%] flex items-center justify-center border border-amber-500/50">
+                            <div class="cat-eye-anim-r w-[8px] h-[12px] bg-amber-400 rounded-full shadow-[0_0_8px_rgba(245,158,11,0.8)]"></div>
+                        </div>
+                    </div>
+                    <div class="mt-[8px] flex flex-col items-center">
+                        <div class="w-[12px] h-[8px] bg-amber-500 rounded-[50%] mb-[2px]"></div>
+                        <div class="flex">
+                            <div class="w-[10px] h-[6px] border-b-[2.5px] border-r-[2.5px] border-amber-400 rounded-br-full"></div>
+                            <div class="w-[10px] h-[6px] border-b-[2.5px] border-l-[2.5px] border-amber-400 rounded-bl-full"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-2xl font-black text-amber-400 mt-2 animate-pulse tracking-widest border-2 border-amber-500/40 px-8 py-3 rounded-full bg-slate-950/80 shadow-[0_0_20px_rgba(245,158,11,0.3)] uppercase">
+                Inisialisasi GeoStruct Workspace v4.0...
+            </div>
+        </div>
+    </div>
+
+    <div id="monsoonTechScreensaver" class="hidden fixed inset-0 z-[9999] bg-[#020714] flex flex-col items-center justify-center overflow-hidden font-tech transition-all duration-700 opacity-0 select-none">
+        <div class="absolute inset-0 screensaver-grid opacity-50 pointer-events-none"></div>
+        <div class="absolute inset-x-0 h-1 bg-gradient-to-r from-transparent via-amber-500 to-transparent opacity-30 sc-scanline-animation pointer-events-none"></div>
+        
+        <div class="z-10 text-center sc-drift-animation flex flex-col items-center px-6">
+            <i class="fa-solid fa-layer-group text-6xl text-amber-400 mb-4 animate-pulse"></i>
+            <div class="mb-5 flex items-center gap-2 border-2 border-amber-500/40 px-6 py-2 rounded-full bg-slate-950/80 text-amber-400 font-mono text-sm tracking-[0.25em] uppercase shadow-lg">
+                <i class="fa-solid fa-shield-halved animate-pulse"></i> System Idle Protection Terminal
+            </div>
+            <div id="scClockDisplay" class="text-8xl md:text-9xl font-black text-transparent bg-clip-text bg-gradient-to-b from-white via-amber-200 to-amber-500 tracking-wider filter drop-shadow-[0_0_30px_rgba(245,158,11,0.6)]">00:00:00</div>
+            <div class="mt-4 flex items-center gap-4 text-slate-200 font-medium tracking-widest text-xl border-t-2 border-b-2 border-amber-500/40 py-3 px-8 bg-slate-900/60 backdrop-blur-sm">
+                <span id="scDateDisplay">Rabu, 17 Jun 2026</span>
+                <div class="w-[2px] h-6 bg-amber-500/40"></div>
+                <span class="text-sm font-mono font-black text-amber-400 bg-slate-950 px-3 py-1 rounded border border-amber-500/30">WIB</span>
+            </div>
+            <div class="mt-12 text-slate-500 font-mono text-xs tracking-[0.3em] uppercase animate-pulse">
+                <i class="fa-solid fa-computer-mouse"></i> Gerakkan Kursor atau Sentuh Layar Untuk Kembali
+            </div>
+        </div>
+    </div>
+
+    <div id="mainDashboardInterface" class="w-full flex flex-col justify-between flex-1 gap-5">
+        
+        <header class="w-full bg-[var(--bg-header)] backdrop-blur-md p-4 rounded-2xl border-2 border-[var(--border-color)] flex flex-col xl:flex-row justify-between items-center gap-4 shadow-md z-40">
+            <div class="flex items-center gap-4 w-full xl:w-4/12 min-w-0">
+                <div class="p-3.5 bg-slate-950 rounded-xl border-2 border-slate-800 shrink-0 shadow-inner custom-holo-trigger" data-holo="Grup Kendali Utama Dasbor Geoteknik">
+                    <i class="fa-solid fa-cubes text-amber-400 text-4xl animate-pulse"></i>
+                </div>
+                <div class="min-w-0 flex-1">
+                    <h1 class="font-tech text-xl md:text-2xl lg:text-3xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-slate-100 via-amber-400 to-amber-600 leading-tight uppercase">
+                        GEOSTRUCT <span class="text-[var(--text-main)]">PRO</span>
+                    </h1>
+                    <p class="text-xs font-mono text-[var(--text-muted)] mt-1 uppercase tracking-wider flex items-center gap-2 font-bold">
+                        <span class="inline-block w-3 h-3 rounded-full bg-amber-500 animate-ping"></span> 
+                        <span>20 Core Engineering Formulas Station Ready</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex bg-slate-950/90 border-2 border-[var(--border-color)] py-2 px-6 rounded-xl min-w-[280px] shadow-sm font-tech text-center justify-center items-center flex-col mx-auto shrink-0 custom-holo-trigger" data-holo="Waktu Sinkronisasi Server BMKG &amp; Hidrologi">
+                <div id="lbl-real-day" class="text-xs font-black text-slate-400 tracking-wider uppercase">Rabu, 17 Jun 2026</div>
+                <div class="text-xl font-black text-amber-400 mt-1 flex items-center justify-center gap-1.5 font-mono drop-shadow-md">
+                    <i class="fa-solid fa-clock text-sm text-amber-500"></i>
+                    <span id="lbl-real-clock">00:00:00</span> <span class="text-xs text-slate-500 font-bold">WIB</span>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3 w-full xl:w-4/12 justify-end">
+                <div class="flex items-center gap-3 w-full md:w-auto justify-stretch">
+                    <button type="button" onclick="toggleThemeMode()" class="bg-slate-950 border-2 border-[var(--border-color)] text-sm font-mono font-black px-4 py-3 rounded-xl cursor-pointer transition-all text-amber-400 hover:border-amber-400 flex items-center justify-center gap-2 shadow-md flex-1 custom-holo-trigger" data-holo="Klik untuk beralih antara Mode Terang dan Gelap" title="Ubah Mode Visual Antarmuka">
+                        <i id="themeIcon" class="fa-solid fa-moon text-base"></i> <span id="themeText">DARK MODE</span>
+                    </button>
+                    <button type="button" onclick="openHelpModal()" class="bg-slate-950 border-2 border-emerald-600 text-sm font-mono font-black px-4 py-3 rounded-xl text-emerald-400 hover:bg-emerald-950/40 cursor-pointer transition-all flex items-center justify-center gap-1.5 flex-1 whitespace-nowrap shadow-md custom-holo-trigger" data-holo="Buka pedoman matriks parameter kritis lapangan">
+                        <i class="fa-solid fa-circle-question"></i> <span>HELP SYSTEM</span>
+                    </button>
+                    <button type="button" onclick="openCreatorModal()" class="bg-slate-800 hover:bg-slate-700 text-white text-sm font-mono font-black px-4 py-3 rounded-xl border-2 border-[var(--border-color)] cursor-pointer transition-all flex items-center justify-center gap-1.5 flex-1 whitespace-nowrap shadow-md custom-holo-trigger" data-holo="Buka kartu identitas pengembang program">
+                        <i class="fa-solid fa-user-gear text-amber-400"></i> <span>CREATOR</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <div class="w-full flex flex-col lg:flex-row gap-6 items-start relative mt-2">
+            
+            <aside class="w-full lg:w-80 shrink-0 lg:sticky lg:top-6 z-30">
+                <div class="bg-[var(--bg-card)] p-4 rounded-2xl border-2 border-[var(--border-color)] space-y-4 shadow-xl">
+                    <div>
+                        <h2 class="text-xs font-black text-amber-500 font-mono uppercase tracking-wider mb-3 px-1"><i class="fa-solid fa-sliders mr-1"></i> Kategori Modul Geoteknik</h2>
+                        <nav class="space-y-1.5 text-xs font-mono font-bold" id="categoryNav">
+                            <button class="cat-btn w-full text-left px-3 py-3 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-between transition-colors cursor-pointer font-black custom-holo-trigger" data-holo="Tampilkan seluruh 20 formula mekanika tanah terdaftar" onclick="filterCategory('all', this)">
+                                <span><i class="fa-solid fa-layer-group mr-2 w-4 text-center"></i>Semua Rumus Inti</span>
+                                <span class="bg-slate-950/20 px-2 py-0.5 rounded-full font-black text-xs">20</span>
+                            </button>
+                            <button class="cat-btn w-full text-left px-3 py-3 rounded-xl text-[var(--text-main)] hover:bg-amber-500/10 flex items-center justify-between transition-colors cursor-pointer border border-transparent custom-holo-trigger" data-holo="Filter properti indeks indeks pori &amp; berat volume" onclick="filterCategory('Index Properties', this)">
+                                <span><i class="fa-solid fa-list-check mr-2 w-4 text-center text-blue-500"></i>Index Properties</span>
+                                <span class="bg-slate-500/20 px-2 py-0.5 rounded-full font-black text-xs">5</span>
+                            </button>
+                            <button class="cat-btn w-full text-left px-3 py-3 rounded-xl text-[var(--text-main)] hover:bg-amber-500/10 flex items-center justify-between transition-colors cursor-pointer border border-transparent custom-holo-trigger" data-holo="Filter parameter ketahanan geser &amp; stress efektif" onclick="filterCategory('Stress & Strength', this)">
+                                <span><i class="fa-solid fa-bolt mr-2 w-4 text-center text-red-500"></i>Stress &amp; Strength</span>
+                                <span class="bg-slate-500/20 px-2 py-0.5 rounded-full font-black text-xs">4</span>
+                            </button>
+                            <button class="cat-btn w-full text-left px-3 py-3 rounded-xl text-[var(--text-main)] hover:bg-amber-500/10 flex items-center justify-between transition-colors cursor-pointer border border-transparent custom-holo-trigger" data-holo="Filter pemantauan rembesan hidrostatik air tanah" onclick="filterCategory('Flow & Seepage', this)">
+                                <span><i class="fa-solid fa-water mr-2 w-4 text-center text-cyan-500"></i>Flow &amp; Seepage</span>
+                                <span class="bg-slate-500/20 px-2 py-0.5 rounded-full font-black text-xs">4</span>
+                            </button>
+                            <button class="cat-btn w-full text-left px-3 py-3 rounded-xl text-[var(--text-main)] hover:bg-amber-500/10 flex items-center justify-between transition-colors cursor-pointer border border-transparent custom-holo-trigger" data-holo="Filter lendutan penurunan elastis &amp; konsolidasi lempung" onclick="filterCategory('Settlement', this)">
+                                <span><i class="fa-solid fa-arrow-down-long mr-2 w-4 text-center text-purple-500"></i>Settlement Module</span>
+                                <span class="bg-slate-500/20 px-2 py-0.5 rounded-full font-black text-xs font-black">4</span>
+                            </button>
+                            <button class="cat-btn w-full text-left px-3 py-3 rounded-xl text-[var(--text-main)] hover:bg-amber-500/10 flex items-center justify-between transition-colors cursor-pointer border border-transparent custom-holo-trigger" data-holo="Filter dorongan lateral retaining wall" onclick="filterCategory('Earth Pressure', this)">
+                                <span><i class="fa-solid fa-shield-halved mr-2 w-4 text-center text-teal-500"></i>Earth Pressure</span>
+                                <span class="bg-slate-500/20 px-2 py-0.5 rounded-full font-black text-xs">2</span>
+                            </button>
+                            <button class="cat-btn w-full text-left px-3 py-3 rounded-xl text-[var(--text-main)] hover:bg-amber-500/10 flex items-center justify-between transition-colors cursor-pointer border border-transparent custom-holo-trigger" data-holo="Filter kapasitas beban ultimat pondasi dangkal &amp; dalam" onclick="filterCategory('Bearing Capacity', this)">
+                                <span><i class="fa-solid fa-cubes mr-2 w-4 text-center text-emerald-500"></i>Bearing Capacity</span>
+                                <span class="bg-slate-500/20 px-2 py-0.5 rounded-full font-black text-xs">2</span>
+                            </button>
+                        </nav>
+                    </div>
+                    
+                    <div class="bg-[var(--bg-input)] p-4 rounded-xl border-2 border-[var(--border-color)] text-xs sm:text-sm font-mono text-[var(--text-main)] space-y-3 leading-relaxed font-bold block clear-both w-full h-auto overflow-visible shadow-md">
+                        <span class="font-black text-amber-500 block text-sm border-b border-slate-700 pb-1.5 uppercase"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Key Reminders:</span>
+                        <div class="space-y-2 text-justify">
+                            <p class="border-l-2 border-amber-500 pl-2">Selalu periksa nilai tegangan efektif (σ') dahulu sebelum kekuatan geser.</p>
+                            <p class="border-l-2 border-amber-500 pl-2">Jangan abaikan tekanan air pori (u) karena mereduksi parameter intergranular.</p>
+                            <p class="border-l-2 border-amber-500 pl-2">Target regulasi nasional menetapkan Safety Factor (FOS) >1.5 untuk stabilitas lereng aman.</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <section class="flex-1 w-full flex flex-col gap-5">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center bg-[var(--bg-card)] px-4 py-3 rounded-xl border-2 border-[var(--border-color)] gap-2 shadow-md">
+                    <span id="currentCategoryLabel" class="text-xs font-black font-tech uppercase tracking-wider text-amber-500"><i class="fa-solid fa-folder-open mr-1"></i> Menampilkan Semua Rumus Inti</span>
+                    <span class="text-xs text-[var(--text-main)] font-mono font-black" id="activeCounter">20 Formula Aktif Terpasang</span>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4" id="formulaContainer">
+                    </div>
+
+                <div class="w-full bg-[var(--bg-card)] p-5 rounded-2xl border-2 border-[var(--border-color)] shadow-xl font-mono text-xs sm:text-sm">
+                    <div class="flex justify-between items-center border-b border-slate-800 pb-2 mb-3">
+                        <div class="flex items-center gap-2 text-amber-500 font-bold font-tech uppercase">
+                            <i class="fa-solid fa-clock-rotate-left text-sm"></i>
+                            <h3 class="text-[var(--text-main)] font-black text-xs sm:text-sm">Riwayat Histori Perhitungan Geoteknik</h3>
+                        </div>
+                        <button onclick="clearAllHistory()" class="px-3 py-1 bg-rose-950 text-rose-400 rounded-lg border border-rose-800 font-bold hover:bg-rose-900 transition-all text-[11px] cursor-pointer">HAPUS LOGS</button>
+                    </div>
+                    <div id="mainHistoryLogs" class="space-y-2 max-h-[220px] overflow-y-auto pr-1 text-slate-300">
+                        <div class="text-center py-6 text-slate-500 font-bold italic">Belum ada aktivitas kalkulasi numerik terdaftar.</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <div id="helpModal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md z-[999] flex items-center justify-center p-4 hidden select-none animate-fade-in">
+        <div class="bg-[var(--bg-card)] border-2 border-emerald-500 p-6 rounded-2xl max-w-3xl w-full flex flex-col gap-4 max-h-[85vh] overflow-y-auto shadow-2xl text-slate-100">
+            <div class="flex justify-between items-center border-b border-slate-800 pb-2.5">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-circle-question text-emerald-400 text-2xl"></i>
+                    <h3 class="font-tech text-sm md:text-base font-black text-emerald-400 uppercase tracking-widest">CRITICAL PARAMETER HELP SYSTEM</h3>
+                </div>
+                <button onclick="closeHelpModal()" class="text-slate-400 hover:text-red-400 cursor-pointer text-3xl font-black">&times;</button>
+            </div>
+            
+            <div class="space-y-4 font-mono text-xs md:text-sm leading-relaxed">
+                <p class="bg-slate-950/60 p-4 rounded-xl border border-slate-800 font-sans font-bold text-slate-300">
+                    Sistem geo-komputasi ini telah diperbarui untuk mencakup 20 formula utama mekanika tanah dasar. Berikut adalah pedoman ambang batas (*threshold*) kritis rekayasa geoteknik lapangan:
+                </p>
+                
+                <div class="border border-slate-700 rounded-xl overflow-hidden shadow-md">
+                    <div class="bg-amber-500 text-slate-950 px-4 py-2 font-black text-xs uppercase"><i class="fa-solid fa-chart-line mr-1"></i>1. Evaluasi Safety Factor (FOS) Lereng</div>
+                    <div class="p-3 bg-slate-950/90 space-y-1 text-slate-200">
+                        <p>&bull; <span class="text-emerald-400 font-bold">FOS &ge; 1.5</span> : Kondisi AMAN sesuai regulasi jangka panjang.</p>
+                        <p>&bull; <span class="text-orange-400 font-bold">1.0 &le; FOS &lt; 1.5</span> : Kondisi KRITIS (Rentan terjadi deformasi longsor mendadak).</p>
+                        <p>&bull; <span class="text-red-500 font-bold">FOS &lt; 1.0</span> : BAHAYA GAGAL (Lereng runtuh secara struktural).</p>
+                    </div>
+                </div>
+
+                <div class="border border-slate-700 rounded-xl overflow-hidden shadow-md">
+                    <div class="bg-cyan-600 text-white px-4 py-2 font-black text-xs uppercase"><i class="fa-solid fa-water mr-1"></i>2. Bahaya Piping &amp; Erosi Internal (Gradien Hidrolik i)</div>
+                    <div class="p-3 bg-slate-950/90 space-y-1 text-slate-200">
+                        <p>&bull; <span class="text-emerald-400 font-bold">i &lt; 0.75</span> : Aliran rembesan terkendali laminar.</p>
+                        <p>&bull; <span class="text-orange-400 font-bold">i &ge; 0.75</span> : Kondisi KRITIS mendekati batas didih pasir (*sand boiling*).</p>
+                        <p>&bull; <span class="text-red-500 font-bold">i &ge; 1.0 / i &ge; ic</span> : BAHAYA / TIDAK AMAN (Terjadi piping internal merusak fondasi basah).</p>
+                    </div>
+                </div>
+
+                <div class="border border-slate-700 rounded-xl overflow-hidden shadow-md">
+                    <div class="bg-purple-600 text-white px-4 py-2 font-black text-xs uppercase"><i class="fa-solid fa-arrow-down-long mr-1"></i>3. Amandemen Batas Penurunan Konsolidasi Lempung (Sc)</div>
+                    <div class="p-3 bg-slate-950/90 space-y-1 text-slate-200">
+                        <p>&bull; <span class="text-emerald-400 font-bold">Sc &le; 50 mm</span> : Penurunan elastis dalam batas aman toleransi beton atas gedung.</p>
+                        <p>&bull; <span class="text-red-400 font-bold">Sc &gt; 50 mm</span> : KRITIS (Risiko tinggi patah struktural kolom balok).</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex justify-end pt-2 border-t border-slate-800">
+                <button onclick="closeHelpModal()" class="px-5 py-2.5 bg-emerald-950 border-2 border-emerald-400 text-emerald-400 rounded-xl font-tech text-xs font-black hover:bg-emerald-400 hover:text-black transition-all cursor-pointer shadow-md">DISMISS HELP SYSTEM</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="hidden fixed inset-0 z-[1000] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 shadow-2xl" id="calcModal">
+        <div class="bg-slate-900 border-2 border-slate-700 rounded-xl max-w-2xl w-full overflow-hidden shadow-2xl flex flex-col text-slate-100 font-mono">
+            <div class="bg-slate-950 px-5 py-3.5 border-b border-slate-800 flex justify-between items-center">
+                <div class="flex items-center gap-2 text-amber-400 font-bold font-tech text-xs tracking-wide uppercase">
+                    <i class="fa-solid fa-square-root-variable text-sm"></i>
+                    <h3 class="text-white font-black" id="modalTitle">Computational Engineering Solver</h3>
+                </div>
+                <button class="text-slate-400 hover:text-rose-400 text-3xl font-black cursor-pointer" onclick="closeCalculator()">&times;</button>
+            </div>
+            
+            <div class="p-5 overflow-y-auto max-h-[80vh] space-y-4">
+                <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div class="tex2jax_process w-full overflow-x-auto">
+                        <span class="text-[10px] text-slate-500 uppercase font-bold block mb-1">Persamaan Inti Terkalibrasi:</span>
+                        <div class="text-base text-amber-400 font-black py-1 glow-text min-h-[2rem] flex items-center" id="modalMathExpression"></div>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1 text-sm font-bold" id="dynamicInputs"></div>
+                
+                <div class="pt-2">
+                    <button class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-tech font-black tracking-wider py-3.5 rounded-xl flex items-center justify-center gap-2 cursor-pointer shadow-md uppercase text-sm transition-all" onclick="calculateResult()">
+                        JALANKAN KALKULASI REKAYASA <i class="fa-solid fa-bolt text-sm text-orange-800"></i>
+                    </button>
+                </div>
+                
+                <div class="hidden space-y-3" id="resultBox">
+                    <div class="bg-slate-950 p-4 rounded-xl border-2 shadow-inner" id="resultBorderBox">
+                        <span class="text-[11px] font-bold uppercase tracking-wider block mb-1" id="resultTitleLabel">Hasil Komputasi Eksak:</span>
+                        <div class="text-2xl font-black" id="calcOutput"></div>
+                    </div>
+
+                    <div class="bg-slate-950/80 p-4 rounded-xl border border-slate-800 text-xs sm:text-sm space-y-1.5">
+                        <div class="text-amber-500 font-black text-xs uppercase tracking-wider border-b border-slate-800 pb-1 mb-1">
+                            <i class="fa-solid fa-brain mr-1"></i> Interpretative Log &amp; Evaluation Matrix
+                        </div>
+                        <p id="logInputMeaning" class="text-slate-300 font-semibold"></p>
+                        <p id="logKeyPoints" class="text-slate-300 font-semibold"></p>
+                        <div class="p-3 rounded-lg border mt-2 font-bold leading-relaxed" id="logAdviceConclusion"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="fixed bottom-5 right-5 z-[900] flex flex-col items-end gap-2 pointer-events-none font-mono">
+        <div id="chatWindow" class="w-[360px] sm:w-[460px] h-[550px] bg-slate-900 border-2 border-amber-400 rounded-2xl flex-col hidden overflow-hidden shadow-2xl pointer-events-auto mb-1 animate-fade-in">
+            <div class="bg-gradient-to-r from-slate-950 to-slate-900 p-4 border-b-2 border-amber-500 flex flex-col gap-2 shadow-md">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-robot text-amber-400 text-2xl animate-pulse"></i>
+                        <div>
+                            <h4 class="font-tech text-xs font-black text-amber-400 tracking-wide">GEOBOT TERMINAL INTELLIGENT</h4>
+                            <span class="text-[9px] font-mono text-emerald-400 block font-black">● COGNITIVE MATRIX FEED MODULE ACTIVE</span>
+                        </div>
+                    </div>
+                    <button onclick="toggleChatWindow()" class="text-slate-400 hover:text-red-400 px-2 cursor-pointer font-black text-2xl">&minus;</button>
+                </div>
+                
+                <div class="bg-slate-950 rounded-xl px-4 py-2 border border-amber-500/30 text-center font-tech shadow-inner">
+                    <span id="chat-day" class="text-[12px] font-black text-teal-400 tracking-wide uppercase mr-1">Rabu, 17 Jun 2026</span>
+                    <span id="chat-time" class="text-sm font-black text-amber-400 tracking-wider">00:00:00 WIB</span>
+                </div>
+            </div>
+            
+            <div id="chatMessages" class="flex-1 p-3 overflow-y-auto space-y-3 font-mono text-xs sm:text-sm text-white bg-slate-950">
+                <div class="bg-slate-900/90 p-3 rounded-xl border border-slate-700 max-w-[85%] leading-relaxed">
+                    <span class="text-amber-400 text-xs block font-black mb-1"><i class="fa-solid fa-terminal"></i> ASSISTANT ONLINE:</span>
+                    Halo! Saya **GeoBot**. Ada yang bisa saya bantu terkait kriteria stabilitas, parameter **Kritis**, atau kegagalan struktural tanah? Klik pintasan di bawah untuk akses cepat.
+                </div>
+            </div>
+
+            <div class="bg-slate-950 p-2 border-t border-slate-800 text-[11px] shrink-0">
+                <div class="text-amber-500 font-bold text-[10px] px-1 uppercase tracking-wider mb-1"><i class="fa-solid fa-history mr-1"></i> Live Stream Logs Perhitungan:</div>
+                <div id="botHistoryLogs" class="max-h-[70px] overflow-y-auto px-1 space-y-1 text-slate-400">
+                    <div class="italic text-slate-600 text-center text-[10px]">Belum ada kalkulasi riwayat aktif.</div>
+                </div>
+            </div>
+
+            <div class="px-2 py-2 bg-slate-900 border-t border-slate-800 flex gap-2 overflow-x-auto hide-scrollbar shrink-0 text-xs font-bold">
+                <button onclick="sendChatShortcut('Berapa limit kritis untuk FOS Lereng?')" class="whitespace-nowrap px-3 py-1.5 bg-slate-950 border border-amber-500/40 text-amber-400 rounded-lg hover:bg-amber-500 hover:text-black transition-colors cursor-pointer">FOS Lereng</button>
+                <button onclick="sendChatShortcut('Apa itu bahaya sand boiling?')" class="whitespace-nowrap px-3 py-1.5 bg-slate-950 border border-amber-500/40 text-amber-400 rounded-lg hover:bg-amber-500 hover:text-black transition-colors cursor-pointer">Sand Boiling</button>
+                <button onclick="sendChatShortcut('Berapa batas penurunan lempung?')" class="whitespace-nowrap px-3 py-1.5 bg-slate-950 border border-amber-500/40 text-amber-400 rounded-lg hover:bg-amber-500 hover:text-black transition-colors cursor-pointer">Batas Sc</button>
+                <button onclick="sendChatShortcut('data programmer')" class="whitespace-nowrap px-3 py-1.5 bg-fuchsia-950 text-fuchsia-400 border border-fuchsia-500 font-black rounded-lg hover:bg-fuchsia-500 hover:text-black transition-colors cursor-pointer"><i class="fa-solid fa-code mr-1"></i>Programmer</button>
+            </div>
+            
+            <form class="p-2.5 bg-slate-900 border-t border-slate-800 flex gap-2 shrink-0" onsubmit="handleChatSubmit(event)">
+                <input type="text" id="chatInput" autocomplete="off" placeholder="Ketik pesan kriteria mekanika tanah..." class="flex-1 bg-slate-950 border-2 border-slate-700 rounded-xl px-4 py-2 text-sm text-white focus:outline-none focus:border-amber-400 font-bold placeholder-slate-500">
+                <button type="submit" class="bg-amber-500 hover:bg-amber-400 text-slate-950 px-4 rounded-xl font-black cursor-pointer flex items-center justify-center"><i class="fa-solid fa-paper-plane text-sm"></i></button>
+            </form>
+        </div>
+
+        <div class="flex items-center gap-2 pointer-events-auto">
+            <button onclick="triggerScreensaverManual()" class="h-12 w-12 rounded-full bg-slate-950 border-2 border-amber-500 text-amber-400 flex items-center justify-center shadow-2xl cursor-pointer hover:scale-110 transition-transform custom-holo-trigger" data-holo="Aktifkan mode screensaver protektor layar siber secara manual" title="Aktifkan Mode Screensaver">
+                <i class="fa-solid fa-desktop text-lg"></i>
+            </button>
+            <button onclick="toggleChatWindow()" class="h-14 w-14 rounded-full bg-gradient-to-r from-amber-600 to-amber-400 border-2 border-white flex items-center justify-center text-slate-950 shadow-2xl cursor-pointer hover:scale-105 transition-transform relative custom-holo-trigger" data-holo="Buka asisten kecerdasan siber GeoBot">
+                <i class="fa-solid fa-comments text-2xl"></i>
+                <span class="absolute top-0 right-0 h-4 w-4 bg-emerald-400 rounded-full border-2 border-white animate-ping"></span>
+            </button>
+        </div>
+    </div>
+
+    <div id="creatorModal" class="fixed inset-0 z-[1100] hidden bg-black/70 pointer-events-none flex items-center justify-center p-4 select-none">
+        <div id="draggablePanel" class="bg-slate-900 border-2 border-amber-500 rounded-2xl w-full max-w-md p-6 absolute pointer-events-auto shadow-[0_0_40px_rgba(245,158,11,0.5)]">
+            <div id="dragHandle" class="drag-handle text-center pb-2 mb-4 border-b border-slate-800 flex flex-col items-center justify-center relative">
+                <div class="absolute -top-1 px-4 py-1 rounded-full bg-slate-950 text-[10px] font-mono font-bold text-amber-400 tracking-widest border border-amber-500 shadow-md">
+                    <i class="fa-solid fa-arrows-up-down-left-right mr-1"></i> HOLD AND DRAG WINDOW
+                </div>
+                <div class="w-14 h-14 bg-slate-950 rounded-full border-2 border-amber-500 flex items-center justify-center text-amber-400 text-2xl shadow-inner mt-6 mb-2">
+                    <i class="fa-solid fa-user-gear"></i>
+                </div>
+                <h3 class="text-lg font-black font-tech text-amber-400 tracking-wider">MOHAMAD HARTADI (ADI)</h3>
+                <p class="text-xs font-mono font-bold text-slate-300">Geotechnical Lead Analyst &amp; Software Architecture</p>
+                <button onclick="closeCreatorModal()" class="absolute top-0 right-0 text-slate-400 hover:text-white text-3xl font-black p-1 cursor-pointer">&times;</button>
+            </div>
+            
+            <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-3 font-mono text-xs sm:text-sm font-bold">
+                <div class="flex items-center gap-3 py-2 border-b border-slate-800/70">
+                    <i class="fa-brands fa-facebook text-blue-400 text-2xl w-6 text-center"></i>
+                    <div>
+                        <span class="block text-[9px] text-slate-500 tracking-wide uppercase">Profil Facebook Hubungan Sosial</span>
+                        <a href="https://www.facebook.com/m.hartadi" target="_blank" class="text-cyan-400 font-bold hover:underline">facebook.com/m.hartadi</a>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 py-2 border-b border-slate-800/70">
+                    <i class="fa-solid fa-globe text-amber-500 text-2xl w-6 text-center"></i>
+                    <div>
+                        <span class="block text-[9px] text-slate-500 tracking-wide uppercase">Platform Blog Dokumentasi</span>
+                        <a href="https://newbieonline7.blogspot.com/" target="_blank" class="text-amber-400 font-bold hover:underline">newbieonline7.blogspot.com</a>
+                    </div>
+                </div>
+                <div class="flex items-center gap-3 py-1">
+                    <i class="fa-brands fa-whatsapp text-emerald-400 text-2xl w-6 text-center"></i>
+                    <div>
+                        <span class="block text-[9px] text-slate-500 tracking-wide uppercase">Kontak Enkripsi WhatsApp</span>
+                        <a href="https://wa.me/6282231036047?text=Ijin%20bertanya%20mengenai%20Sistem%20Workspace%20GeoStruct%20Pro." target="_blank" class="text-emerald-400 font-bold hover:underline">082231036047</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-slate-950 border-t-2 border-slate-900 py-4 px-6 text-slate-400 text-center text-xs font-mono select-none">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
+            <p>&copy; 2026 GeoStruct Pro Space Terminal. Stable Core Compute Ready.</p>
+            <p class="text-amber-500 font-black"><i class="fa-solid fa-square-check text-emerald-400 mr-1"></i> Core Matrix Architecture Managed by Mohamad Hartadi</p>
+        </div>
+    </footer>
+
+    <script>
+        // DATA FORMULA (PENJELASAN SELARAS DENGAN MATERI HELP SYSTEM & DESKRIPSI UTUH)
+        const formulaDatabase = [
+            {
+                id: "effective-stress", num: 1, title: "Effective Stress Principle", symbol: "σ'", expression: "$$\\sigma' = \\sigma - u$$",
+                category: "Stress & Strength", borderColor: "border-red-500/40", badgeColor: "bg-red-500/10 text-red-400 border-red-500/30", unit: "kPa", desc: "Mengontrol keruntuhan geser dan kompresibilitas tanah. Rasio tekanan air pori terhadap total stress (u / σ) ≥ 0.5 dinilai Kritis, dan jika u = σ terjadi kondisi Bahaya Likuifaksi total karena kuat geser hilang sempurna.",
+                inputs: [{id:"sigma", label:"Total Stress (σ) [kPa]", placeholder:"Misal: 150"}, {id:"u", label:"Pore Pressure (u) [kPa]", placeholder:"Misal: 60"}],
+                calc: (i) => i.sigma - i.u,
+                interpret: (i, r) => {
+                    let st = (i.u >= i.sigma * 0.9) ? "bahaya" : (i.u >= i.sigma * 0.5 ? "kritis" : "aman");
+                    return { status: st, msg: st === "bahaya" ? "Bahaya Liquefaction total! Tekanan air pori melenyapkan kontak butir tanah." : "Tegangan efektif bekerja normal menstabilkan partikel subsoil." };
+                }
+            },
+            {
+                id: "void-ratio", num: 2, title: "Void Ratio Balance", symbol: "e", expression: "$$e = \\frac{V_v}{V_s}$$",
+                category: "Index Properties", borderColor: "border-blue-500/40", badgeColor: "bg-blue-500/10 text-blue-400 border-blue-500/30", unit: "", desc: "Rasio komparasi rongga pori-pori tanah terhadap volume partikel padat murni. Jika nilai e > 1.0, lapisan tanah dikategorikan Kritis dengan indeks kompresibilitas deformasi tinggi.",
+                inputs: [{id:"vv", label:"Volume of Voids (Vv) [m³]", placeholder:"Misal: 0.45"}, {id:"vs", label:"Volume of Solids (Vs) [m³]", placeholder:"Misal: 0.55"}],
+                calc: (i) => i.vv / i.vs,
+                interpret: (i, r) => ({ status: r > 1.0 ? "kritis" : "aman", msg: r > 1.0 ? "Kondisi angka pori longgar, tanah memiliki indeks kompresibilitas deformasi tinggi." : "Kepadatan struktur butiran tanah tergolong padat stabil." })
+            },
+            {
+                id: "dry-unit-weight", num: 3, title: "Dry Unit Weight Density", symbol: "γd", expression: "$$\\gamma_d = \\frac{G_s \\cdot \\gamma_w}{1 + e}$$",
+                category: "Index Properties", borderColor: "border-blue-500/40", badgeColor: "bg-blue-500/10 text-blue-400 border-blue-500/30", unit: "kN/m³", desc: "Kerapatan berat volume material tanah pasca pengeluaran seluruh kandungan air jenuh. Parameter utama indikasi tingkat keberhasilan uji kepadatan laboratorium timbunan lapangan.",
+                inputs: [{id:"gs", label:"Specific Gravity (Gs)", placeholder:"Misal: 2.65"}, {id:"gw", label:"Unit Weight Water (γw)", placeholder:"Ketik: 9.81"}, {id:"e", label:"Void Ratio (e)", placeholder:"Misal: 0.65"}],
+                calc: (i) => (i.gs * i.gw) / (1 + i.e),
+                interpret: (i, r) => ({ status: "aman", msg: "Kombinasi volume butir kering menghasilkan berat unit terukur stabil." })
+            },
+            {
+                id: "relative-density", num: 4, title: "Relative Density Ratio", symbol: "Dr", expression: "$$D_r = \\frac{e_{max} - e}{e_{max} - e_{min}} \\times 100$$",
+                category: "Index Properties", borderColor: "border-blue-500/40", badgeColor: "bg-blue-500/10 text-blue-400 border-blue-500/30", unit: "%", desc: "Menunjukkan tingkat kerapatan relatif material tanah berbutir kasar di lapangan. Jika Dr < 35% masuk fase Kritis (Pasir sangat lepas) yang rentan ambles oleh getaran dinamis.",
+                inputs: [{id:"emax", label:"Void Ratio Loosest (emax)", placeholder:"Misal: 0.85"}, {id:"emin", label:"Void Ratio Densest (emin)", placeholder:"Misal: 0.35"}, {id:"e", label:"Void Ratio Field (e)", placeholder:"Misal: 0.5"}],
+                calc: (i) => ((i.emax - i.e) / (i.emax - i.emin)) * 100,
+                interpret: (i, r) => ({ status: r < 35 ? "kritis" : "aman", msg: r < 35 ? "Tanah Pasir Sangat Lepas! Berisiko ambles tinggi di bawah beban pondasi dinamis." : "KerapTah lapangan cukup padat." })
+            },
+            {
+                id: "degree-saturation", num: 5, title: "Degree of Saturation Matrix", symbol: "Sr", expression: "$$S_r = \\frac{V_w}{V_v} \\times 100$$",
+                category: "Index Properties", borderColor: "border-blue-500/40", badgeColor: "bg-blue-500/10 text-blue-400 border-blue-500/30", unit: "%", desc: "Rasio penentu persentase pengisian air bebas di dalam ruang rongga pori. Jika Sr mendekati 100% masuk kondisi Kritis jenuh sempurna yang melenyapkan nilai kekuatan kohesi semu tanah pasir.",
+                inputs: [{id:"vw", label:"Volume of Water (Vw) [m³]", placeholder:"Misal: 0.3"}, {id:"vv", label:"Volume of Voids (Vv) [m³]", placeholder:"Misal: 0.4"}],
+                calc: (i) => (i.vw / i.vv) * 100,
+                interpret: (i, r) => ({ status: r >= 99.9 ? "kritis" : "aman", msg: r >= 99.9 ? "Tanah jenuh air sempurna (Fully Saturated). Parameter kohesi tanah rentan melunak masif." : "Tanah jenuh sebagian." })
+            },
+            {
+                id: "darcy-law", num: 6, title: "Darcy's Law Seepage Rate", symbol: "q", expression: "$$q = k \\cdot i \\cdot A$$",
+                category: "Flow & Seepage", borderColor: "border-cyan-500/40", badgeColor: "bg-cyan-500/10 text-cyan-400 border-cyan-500/30", unit: "m³/s", desc: "Kalkulasi debit laju pengaliran air tanah laminar melewati luas penampang basah tanah konstan. Sangat krusial untuk menganalisis bahaya kebocoran air bendungan atau tanggul air.",
+                inputs: [{id:"k", label:"Permeability (k) [m/s]", placeholder:"Misal: 0.00005"}, {id:"i", label:"Hydraulic Gradient (i)", placeholder:"Misal: 0.35"}, {id:"a", label:"Cross Area (A) [m²]", placeholder:"Misal: 12"}],
+                calc: (i) => i.k * i.i * i.a,
+                interpret: (i, r) => ({ status: "aman", msg: "Debit aliran kuantitas rembesan hidrostatik terhitung konstan." })
+            },
+            {
+                id: "hydraulic-gradient", num: 7, title: "Hydraulic Gradient Head", symbol: "i", expression: "$$i = \\frac{h}{L}$$",
+                category: "Flow & Seepage", borderColor: "border-cyan-500/40", badgeColor: "bg-cyan-500/10 text-cyan-400 border-cyan-500/30", unit: "", desc: "Rasio kehilangan tinggi energi tekan air per satuan panjang lintasan. Nilai i ≥ 0.75 dikategorikan Kritis, dan jika i ≥ 1.0 memicu Bahaya sand boiling / piping internal struktural merusak dasar galian.",
+                inputs: [{id:"h", label:"Head Loss (h) [m]", placeholder:"Misal: 2.5"}, {id:"l", label:"Flow Length (L) [m]", placeholder:"Misal: 10"}],
+                calc: (i) => i.h / i.l,
+                interpret: (i, r) => {
+                    let st = r >= 1.0 ? "bahaya" : (r >= 0.75 ? "kritis" : "aman");
+                    return { status: st, msg: st === "bahaya" ? "Bahaya Piping Internal & Sand Boiling destruktif merusak bagian dasar galian!" : "Kondisi kestabilan gradien pengaliran air tanah normal." };
+                }
+            },
+            {
+                id: "critical-gradient", num: 8, title: "Critical Hydraulic Gradient", symbol: "ic", expression: "$$i_c = \\frac{G_s - 1}{1 + e}$$",
+                category: "Flow & Seepage", borderColor: "border-cyan-500/40", badgeColor: "bg-cyan-500/10 text-cyan-400 border-cyan-500/30", unit: "", desc: "Batas gradien hidrolik kritis penentu hilangnya total tegangan efektif subsoil akibat dorongan rembesan air ke atas seimbang berat tanah terendam (memicu efek sand boiling mengapung).",
+                inputs: [{id:"gs", label:"Specific Gravity (Gs)", placeholder:"Misal: 2.67"}, {id:"e", label:"Void Ratio (e)", placeholder:"Misal: 0.68"}],
+                calc: (i) => (i.gs - 1) / (1 + i.e),
+                interpret: (i, r) => ({ status: "aman", msg: `Ambang batas kritis hidrolik material subsoil terhitung sebesar ${r.toFixed(3)}.` })
+            },
+            {
+                id: "mohr-coulomb", num: 9, title: "Mohr-Coulomb Shear Strength", symbol: "τ", expression: "$$\\tau = c + \\sigma' \\cdot \\tan(\\phi)$$",
+                category: "Stress & Strength", borderColor: "border-red-500/40", badgeColor: "bg-red-500/10 text-red-400 border-red-500/30", unit: "kPa", desc: "Menentukan parameter kekuatan geser maksimum massa tanah sebelum mengalami runtuh patah bidang. Menjadi input data mekanis mendasar pada analisis kestabilan lereng lereng tanah.",
+                inputs: [{id:"c", label:"Cohesion (c) [kPa]", placeholder:"Misal: 20"}, {id:"sigma_p", label:"Effective Stress (σ') [kPa]", placeholder:"Misal: 120"}, {id:"phi", label:"Friction Angle (φ) [Derajat]", placeholder:"Misal: 28"}],
+                calc: (i) => i.c + (i.sigma_p * Math.tan(i.phi * Math.PI / 180)),
+                interpret: (i, r) => ({ status: "aman", msg: "Kapasitas batas ketahanan geser intrinsik tanah stabil di bawah beban struktur." })
+            },
+            {
+                id: "seepage-velocity", num: 10, title: "Seepage Velocity Vector", symbol: "vs", expression: "$$v_s = \\frac{k \\cdot i}{n}$$",
+                category: "Flow & Seepage", borderColor: "border-cyan-500/40", badgeColor: "bg-cyan-500/10 text-cyan-400 border-cyan-500/30", unit: "m/s", desc: "Kecepatan rambat aliran air tanah aktual melewati rongga pori-pori tanah efektif. Diperlukan untuk merancang filter pelindung pilar kaki hilir bendungan utama galian.",
+                inputs: [{id:"k", label:"Permeability (k) [m/s]", placeholder:"Misal: 0.0001"}, {id:"i", label:"Gradient (i)", placeholder:"Misal: 0.4"}, {id:"n", label:"Porosity (n) [Desimal]", placeholder:"Misal: 0.38"}],
+                calc: (i) => (i.k * i.i) / i.n,
+                interpret: (i, r) => ({ status: "aman", msg: "Kecepatan pergerakan molekul air tanah makroskopis konstan terukur." })
+            },
+            {
+                id: "consolidation-settlement", num: 11, title: "Consolidation Settlement (Sc)", symbol: "Sc", expression: "$$S_c = \\frac{C_c \\cdot H}{1 + e_0} \\cdot \\log\\left(\\frac{\\sigma_0' + \\Delta\\sigma}{\\sigma_0'}\\right)$$",
+                category: "Settlement", borderColor: "border-purple-500/40", badgeColor: "bg-purple-500/10 text-purple-400 border-purple-500/30", unit: "m", desc: "Penurunan jangka panjang lapisan tanah lempung jenuh air akibat pengeluaran air pori. Jika besarnya Sc > 50 mm dikategorikan Kritis tinggi karena memicu distorsi sudut retak struktural kolom.",
+                inputs: [{id:"cc", label:"Compression Index (Cc)", placeholder:"Misal: 0.3"}, {id:"h", label:"Layer Thickness (H) [m]", placeholder:"Misal: 5"}, {id:"e0", label:"Initial Void Ratio (e0)", placeholder:"Misal: 0.8"}, {id:"sig0", label:"Initial Stress (σ0') [kPa]", placeholder:"Misal: 90"}, {id:"dsig", label:"Stress Increase (Δσ) [kPa]", placeholder:"Misal: 40"}],
+                calc: (i) => ((i.cc * i.h) / (1 + i.e0)) * Math.log10((i.sig0 + i.dsig) / i.sig0),
+                interpret: (i, r) => {
+                    let st = (r * 1000 > 50) ? "kritis" : "aman";
+                    return { status: st, msg: st === "kritis" ? "Penurunan melampaui ambang ijin 50mm! Memicu risiko retak struktural fatal kolom balok bangunan atas." : "Nilai defleksi konsolidasi tanah lempung dalam batas aman toleransi struktur." };
+                }
+            },
+            {
+                id: "time-factor", num: 12, title: "Time Factor Parameter", symbol: "Tv", expression: "$$T_v = \\frac{C_v \\cdot t}{H_{dr}^2}$$",
+                category: "Settlement", borderColor: "border-purple-500/40", badgeColor: "bg-purple-500/10 text-purple-400 border-purple-500/30", unit: "",  desc: "Faktor waktu tanpa dimensi untuk memproyeksikan hubungan kecepatan laju disipasi air pori terhadap persentase derajat kelangsungan konsolidasi seketika pondasi bangunan gedung.",
+                inputs: [{id:"cv", label:"Coeff Consolidation (Cv) [m²/thn]", placeholder:"Misal: 2.5"}, {id:"t", label:"Time (t) [Tahun]", placeholder:"Misal: 2"}, {id:"hdr", label:"Drainage Path (Hdr) [m]", placeholder:"Misal: 2.5"}],
+                calc: (i) => (i.cv * i.t) / Math.pow(i.hdr, 2),
+                interpret: (i, r) => ({ status: "aman", msg: "Hubungan durasi disipasi tekanan air pori tanah terhitung presisi." })
+            },
+            {
+                id: "immediate-settlement", num: 13, title: "Immediate Settlement Si", symbol: "Si", expression: "$$S_i = \\frac{q \\cdot B \\cdot (1 - \\mu^2)}{E} \\cdot I_w$$",
+                category: "Settlement", borderColor: "border-purple-500/40", badgeColor: "bg-purple-500/10 text-purple-400 border-purple-500/30", unit: "m", desc: "Penurunan elastis seketika tanah berbutir kasar yang terjadi sesaat pasca selesainya pembebanan struktur atas pondasi dangkal mat/footing.",
+                inputs: [{id:"q", label:"Pressure (q) [kPa]", placeholder:"Misal: 150"}, {id:"b", label:"Width (B) [m]", placeholder:"Misal: 2"}, {id:"mu", label:"Poisson Ratio (μ)", placeholder:"Misal: 0.3"}, {id:"e", label:"Elastic Modulus (E) [kPa]", placeholder:"Misal: 28000"}, {id:"iw", label:"Influence Factor (Iw)", placeholder:"Misal: 0.88"}],
+                calc: (i) => ((i.q * i.b * (1 - Math.pow(i.mu, 2))) / i.e) * i.iw,
+                interpret: (i, r) => ({ status: "aman", msg: "Amplitudo lendutan awal elastis jangka pendek pondasi tergolong aman." })
+            },
+            {
+                id: "secondary-compression", num: 14, title: "Secondary Compression Creep", symbol: "Ss", expression: "$$S_s = C_\\alpha \\cdot H \\cdot \\log\\left(\\frac{t_2}{t_1}\\right)$$",
+                category: "Settlement", borderColor: "border-purple-500/40", badgeColor: "bg-purple-500/10 text-purple-400 border-purple-500/30", unit: "m", desc: "Penurunan rangkak jangka panjang sekunder akibat penyesuaian susunan struktur internal partikel subsoil paska berakhirnya tahapan konsolidasi primer tekanan hidrostatik.",
+                inputs: [{id:"ca", label:"Secondary Index (Cα)", placeholder:"Misal: 0.006"}, {id:"h", label:"Thickness (H) [m]", placeholder:"Misal: 4"}, {id:"t1", label:"Time t1 [Bulan]", placeholder:"Misal: 12"}, {id:"t2", label:"Time t2 [Bulan]", placeholder:"Misal: 120"}],
+                calc: (i) => i.ca * i.h * Math.log10(i.t2 / i.t1),
+                interpret: (i, r) => ({ status: "aman", msg: "Laju pergerakan rayapan konstan mikro partikel plastik tergolong stabil." })
+            },
+            {
+                id: "stress-increase-21", num: 15, title: "Stress Increase (2:1)", symbol: "Δσ", expression: "$$\\Delta\\sigma = \\frac{Q}{(B+z) \\cdot (L+z)}$$",
+                category: "Stress & Strength", borderColor: "border-red-500/40", badgeColor: "bg-red-500/10 text-red-400 border-red-500/30", unit: "kPa", desc: "Metode empiris distribusi transmisi sebaran pertambahan beban vertikal merata menuju kedalaman tanah z dengan asumsi kemiringan sudut penyebaran 2 vertikal : 1 horizontal.",
+                inputs: [{id:"q", label:"Total Load (Q) [kN]", placeholder:"Misal: 1200"}, {id:"b", label:"Foundation Width (B) [m]", placeholder:"Misal: 2"}, {id:"l", label:"Foundation Length (L) [m]", placeholder:"Misal: 3"}, {id:"z", label:"Depth (z) [m]", placeholder:"Misal: 4"}],
+                calc: (i) => i.q / ((i.b + i.z) * (i.l + i.z)),
+                interpret: (i, r) => ({ status: "aman", msg: "Reduksi redup sebaran tegangan merata aman pada kedalaman subsoil." })
+            },
+            {
+                id: "terzaghi-bearing", num: 16, title: "Terzaghi Bearing Capacity", symbol: "qu", expression: "$$q_u = c \\cdot N_c + q \\cdot N_q + 0.5 \\cdot \\gamma \\cdot B \\cdot N_\\gamma$$",
+                category: "Bearing Capacity", borderColor: "border-emerald-500/40", badgeColor: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30", unit: "kPa", desc: "Formon batas ultimat maksimum daya dukung aman tanah dalam menopang pondasi dangkal memanjang terhadap bahaya keruntuhan kegagalan geser umum.",
+                inputs: [{id:"c", label:"Cohesion (c) [kPa]", placeholder:"Misal: 25"}, {id:"nc", label:"Factor Nc", placeholder:"Misal: 14.8"}, {id:"q", label:"Overburden (q) [kPa]", placeholder:"Misal: 35"}, {id:"nq", label:"Factor Nq", placeholder:"Misal: 6.4"}, {id:"gamma", label:"Unit Weight (γ) [kN/m³]", placeholder:"Misal: 18"}, {id:"b", label:"Width (B) [m]", placeholder:"Misal: 1.5"}, {id:"ng", label:"Factor Nγ", placeholder:"Misal: 5.4"}],
+                calc: (i) => (i.c * i.nc) + (i.q * i.nq) + (0.5 * i.gamma * i.b * i.ng),
+                interpret: (i, r) => ({ status: "aman", msg: "Kapasitas tahanan batas runtuh umum geoteknik aman ijin." })
+            },
+            {
+                id: "active-pressure", num: 17, title: "Active Earth Pressure", symbol: "Ka", expression: "$$K_a = \\tan^2\\left(45 - \\frac{\\phi}{2}\\right) \\quad | \\quad \\sigma_a = K_a \\cdot \\gamma \\cdot z$$",
+                category: "Earth Pressure", borderColor: "border-teal-500/40", badgeColor: "bg-teal-500/10 text-teal-400 border-teal-500/30", unit: "kPa", desc: "Koefisien lateral dan besarnya gaya dorong aktif tanah galian saat retaining wall bergeser menjauh mendesak keluar dari struktur massa timbunan subsoil.",
+                inputs: [{id:"phi", label:"Friction Angle (φ) [Derajat]", placeholder:"Misal: 30"}, {id:"gamma", label:"Unit Weight (γ) [kN/m³]", placeholder:"Misal: 18"}, {id:"z", label:"Depth (z) [m]", placeholder:"Misal: 5"}],
+                calc: (i) => {
+                    let ka = Math.pow(Math.tan((45 - (i.phi / 2)) * Math.PI / 180), 2);
+                    return ka * i.gamma * i.z;
+                },
+                interpret: (i, r) => ({ status: "aman", msg: "Resultan akumulasi gaya dorong aktif penentu momen guling dinding." })
+            },
+            {
+                id: "passive-pressure", num: 18, title: "Passive Earth Pressure", symbol: "Kp", expression: "$$K_p = \\tan^2\\left(45 + \\frac{\\phi}{2}\\right) \\quad | \\quad \\sigma_p = K_p \\cdot \\gamma \\cdot z$$",
+                category: "Earth Pressure", borderColor: "border-teal-500/40", badgeColor: "bg-teal-500/10 text-teal-400 border-teal-500/30", unit: "kPa", desc: "Koefisien batas ketahanan kekuatan lateral tanah pasif penstabil struktural penahan pergeseran translasi bawah dasar retaining wall fondasi.",
+                inputs: [{id:"phi", label:"Friction Angle (φ) [Derajat]", placeholder:"Misal: 30"}, {id:"gamma", label:"Unit Weight (γ) [kN/m³]", placeholder:"Misal: 18"}, {id:"z", label:"Depth (z) [m]", placeholder:"Misal: 3"}],
+                calc: (i) => {
+                    let kp = Math.pow(Math.tan((45 + (i.phi / 2)) * Math.PI / 180), 2);
+                    return kp * i.gamma * i.z;
+                },
+                interpret: (i, r) => ({ status: "aman", msg: "Gaya penahan pasif bertindak menguntungkan sebagai counter-weight." })
+            },
+            {
+                id: "pile-capacity", num: 19, title: "Pile Deep Capacity Qu", symbol: "Qu", expression: "$$q_u = Q_b + Q_s = (q_b \\cdot A_b) + (f_s \\cdot A_s)$$",
+                category: "Bearing Capacity", borderColor: "border-emerald-500/40", badgeColor: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30", unit: "kN", desc: "Total kekuatan ultimat pondasi dalam tiang pancang gabungan akumulasi antara daya dukung ujung ekor keras dan tahanan gesek selimut mantel selongsong tiang.",
+                inputs: [{id:"qb", label:"End Bearing (qb) [kPa]", placeholder:"Misal: 3000"}, {id:"ab", label:"Area Base (Ab) [m²]", placeholder:"Misal: 0.2"}, {id:"fs", label:"Skin Friction (fs) [kPa]", placeholder:"Misal: 60"}, {id:"as", label:"Area Shaft (As) [m²]", placeholder:"Misal: 25"}],
+                calc: (i) => (i.qb * i.ab) + (i.fs * i.as),
+                interpret: (i, r) => ({ status: "aman", msg: "Kombinasi kekuatan fondasi dalam solid menopang beban kolosal struktur atas." })
+            },
+            {
+                id: "factor-safety-slope", num: 20, title: "Factor of Safety - Slope", symbol: "FOS", expression: "$$FOS = \\frac{\\text{Shear Strength}}{\\text{Shear Stress}} = \\frac{\\tau_f}{\\tau_{mob}}$$",
+                category: "Stress & Strength", borderColor: "border-red-500/40", badgeColor: "bg-red-500/10 text-red-400 border-red-500/30", unit: "", desc: "Rasio ketahanan geser lereng. Angka ijin aman regulasi nasional jangka panjang menetapkan syarat FOS ≥ 1.5, rentang 1.0 ≤ FOS < 1.5 dinyatakan Kritis, dan FOS < 1.0 dipastikan Bahaya longsor langsung.",
+                inputs: [{id:"tauf", label:"Shear Strength (τf) [kPa]", placeholder:"Misal: 65"}, {id:"taumob", label:"Shear Stress (τmob) [kPa]", placeholder:"Misal: 40"}],
+                calc: (i) => i.tauf / i.taumob,
+                interpret: (i, r) => {
+                    let st = r >= 1.5 ? "aman" : (r >= 1.0 ? "kritis" : "bahaya");
+                    return { status: st, msg: st === "aman" ? "Kondisi kestabilan lereng AMAN memenuhi standar rekayasa jangka panjang." : (st === "kritis" ? "Kondisi Lereng KRITIS sangat rawan kelongsoran mendadak akibat air hujan!" : "BAHAYA LERENG GAGAL / RUNTOH TOTAL SECARA MEKANIS!") };
+                }
+            }
+        ];
+
+        let activeFormulaId = null;
+        let activeCategoryFilter = "all";
+        let systemIdleTimeSeconds = 0;
+        let isScreensaverActive = false;
+        let activeVisualTheme = "dark";
+        let localCalculationLogs = [];
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderFormulaWorkspace();
+            runTimeSynchronization();
+            setupScreensaverWatchdog();
+            setupHolographicTooltips();
+            
+            // Fadeout Loading System 3 Detik
+            setTimeout(() => {
+                const loader = document.getElementById('startupLoader');
+                loader.classList.add('opacity-0');
+                setTimeout(() => loader.classList.add('hidden'), 700);
+            }, 3000);
+        });
+
+        // WORKSPACE RENDERING ENGINES WITH CATEGORY-SPECIFIC STYLES
+        function renderFormulaWorkspace() {
+            const container = document.getElementById("formulaContainer");
+            container.innerHTML = "";
+            
+            const filteredData = formulaDatabase.filter(item => {
+                return activeCategoryFilter === "all" || item.category === activeCategoryFilter;
+            });
+
+            document.getElementById("activeCounter").innerText = `${filteredData.length} Modul Aktif Terfilter`;
+
+            filteredData.forEach(item => {
+                const card = document.createElement("div");
+                // Memakai warna spesifik per kategori formula sesuai instruksi baru
+                card.className = `bg-[var(--bg-card)] p-5 rounded-2xl border-2 ${item.borderColor} flex flex-col justify-between backdrop-blur-sm shadow-md transition-all duration-200 hover:scale-[1.01] hover:shadow-xl tex2jax_process custom-holo-trigger`;
+                card.setAttribute("data-holo", `Formula ${item.num}: ${item.title} (${item.symbol})`);
+                card.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-[10px] ${item.badgeColor} font-mono px-2.5 py-0.5 rounded-md font-black uppercase border">${item.category}</span>
+                            <span class="text-xs font-tech font-bold text-slate-500">M-${item.num}</span>
+                        </div>
+                        <h3 class="text-xs sm:text-sm font-black font-tech text-[var(--text-main)] mb-1 uppercase">${item.title}</h3>
+                        <div class="bg-slate-950/90 px-3 py-2.5 rounded-xl border border-slate-800 font-mono text-amber-400 text-xs font-black mb-3 shadow-inner text-center">
+                            ${item.expression}
+                        </div>
+                        <p class="text-xs sm:text-sm text-[var(--text-muted)] leading-relaxed font-semibold mb-4 min-h-[50px] text-justify">${item.desc}</p>
+                    </div>
+                    <button onclick="openCalculator('${item.id}')" class="w-full bg-slate-950 hover:bg-amber-500 text-slate-300 hover:text-slate-950 font-mono font-black text-xs py-2 rounded-xl transition-all flex items-center justify-center gap-1.5 border border-slate-800 cursor-pointer shadow-md">
+                        <i class="fa-solid fa-square-terminal"></i> BUKA COMPUTE SOLVER
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+            if(window.MathJax && window.MathJax.typeset) { window.MathJax.typeset(); }
+            setupHolographicTooltips();
+        }
+
+        // FLOATING SIDEBAR FILTER MECHANISM
+        function filterCategory(cat, btn) {
+            activeCategoryFilter = cat;
+            document.querySelectorAll('.cat-btn').forEach(b => {
+                b.className = "cat-btn w-full text-left px-3 py-3 rounded-xl text-[var(--text-main)] hover:bg-amber-500/10 flex items-center justify-between transition-colors cursor-pointer border border-transparent";
+                const spanBadge = b.querySelector('span:last-child');
+                if(spanBadge) spanBadge.className = "bg-slate-500/20 px-2 py-0.5 rounded-full font-black text-xs text-[var(--text-main)]";
+            });
+
+            btn.className = "cat-btn w-full text-left px-3 py-3 rounded-xl bg-amber-500 text-slate-950 flex items-center justify-between transition-colors cursor-pointer font-black shadow-md";
+            const currentBadge = btn.querySelector('span:last-child');
+            if(currentBadge) currentBadge.className = "bg-slate-950/20 px-2 py-0.5 rounded-full font-black text-xs text-slate-950";
+
+            document.getElementById("currentCategoryLabel").innerHTML = `<i class="fa-solid fa-folder-open mr-1"></i> Kategori Modul: ${cat.toUpperCase()}`;
+            renderFormulaWorkspace();
+        }
+
+        // HOLOGRAPHIC TOOLTIP ENGINE IMPLEMENTATION
+        function setupHolographicTooltips() {
+            const tipBox = document.getElementById("holoTooltipBox");
+            const triggers = document.querySelectorAll(".custom-holo-trigger");
+
+            triggers.forEach(el => {
+                el.addEventListener("mouseenter", (e) => {
+                    const txt = el.getAttribute("data-holo");
+                    tipBox.innerHTML = `<i class="fa-solid fa-satellite-dish text-amber-400 animate-pulse mr-1"></i> ${txt}`;
+                    tipBox.style.display = "block";
+                });
+                el.addEventListener("mousemove", (e) => {
+                    tipBox.style.left = (e.clientX + 15) + "px";
+                    tipBox.style.top = (e.clientY + 15) + "px";
+                });
+                el.addEventListener("mouseleave", () => {
+                    tipBox.style.display = "none";
+                });
+            });
+        }
+
+        // SAKELAR TEMA VISUAL MODE
+        function toggleThemeMode() {
+            const body = document.getElementById("appBody");
+            const icon = document.getElementById("themeIcon");
+            const text = document.getElementById("themeText");
+
+            if (activeVisualTheme === "dark") {
+                body.classList.remove("theme-dark"); body.classList.add("theme-light");
+                icon.className = "fa-solid fa-sun text-base text-amber-600"; text.innerText = "LIGHT MODE";
+                activeVisualTheme = "light";
+            } else {
+                body.classList.remove("theme-light"); body.classList.add("theme-dark");
+                icon.className = "fa-solid fa-moon text-base"; text.innerText = "DARK MODE";
+                activeVisualTheme = "dark";
+            }
+            renderFormulaWorkspace();
+        }
+
+        // CLOCK ENGING MANAGER (SINKRON DI TENGAH)
+        function runTimeSynchronization() {
+            const dayArr = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
+            const monthArr = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+            
+            setInterval(() => {
+                const current = new Date();
+                const dStr = `${dayArr[current.getDay()]}, ${current.getDate().toString().padStart(2, '0')} ${monthArr[current.getMonth()]} ${current.getFullYear()}`;
+                const tStr = `${current.getHours().toString().padStart(2, '0')}:${current.getMinutes().toString().padStart(2, '0')}:${current.getSeconds().toString().padStart(2, '0')}`;
+                
+                document.getElementById('lbl-real-day').innerText = dStr;
+                document.getElementById('lbl-real-clock').innerText = tStr;
+                document.getElementById('chat-day').innerText = dStr;
+                document.getElementById('chat-time').innerText = tStr + ' WIB';
+
+                if(isScreensaverActive) {
+                    document.getElementById('scClockDisplay').innerText = tStr;
+                    document.getElementById('scDateDisplay').innerText = dStr;
+                }
+            }, 1000);
+        }
+
+        // SCREENSAVER CONTROL
+        function setupScreensaverWatchdog() {
+            const interrupt = () => {
+                systemIdleTimeSeconds = 0;
+                if(isScreensaverActive) {
+                    isScreensaverActive = false;
+                    const scNode = document.getElementById("monsoonTechScreensaver");
+                    scNode.classList.remove("opacity-100"); scNode.classList.add("opacity-0");
+                    setTimeout(() => scNode.classList.add("hidden"), 700);
+                }
+            };
+            window.onmousemove = interrupt; window.onkeypress = interrupt; window.ontouchstart = interrupt;
+
+            setInterval(() => {
+                systemIdleTimeSeconds++;
+                if(systemIdleTimeSeconds >= 300 && !isScreensaverActive) {
+                    triggerScreensaverManual();
+                }
+            }, 1000);
+        }
+
+        function triggerScreensaverManual() {
+            isScreensaverActive = true;
+            const scNode = document.getElementById("monsoonTechScreensaver");
+            scNode.classList.remove("hidden");
+            setTimeout(() => { scNode.classList.remove("opacity-0"); scNode.classList.add("opacity-100"); }, 50);
+        }
+
+        // SOLVER SYSTEM CONTROLS
+        function openCalculator(id) {
+            const item = formulaDatabase.find(f => f.id === id);
+            if (!item) return;
+            activeFormulaId = id;
+            
+            document.getElementById("modalTitle").innerText = item.title;
+            const exprBox = document.getElementById("modalMathExpression");
+            exprBox.innerHTML = item.expression;
+            
+            const inputsIn = document.getElementById("dynamicInputs");
+            inputsIn.innerHTML = "";
+            document.getElementById("resultBox").classList.add("hidden");
+
+            item.inputs.forEach(inp => {
+                inputsIn.innerHTML += `
+                    <div class="flex flex-col">
+                        <label class="font-black text-[var(--text-main)] mb-1">${inp.label}</label>
+                        <input type="number" id="input-${inp.id}" step="any" placeholder="${inp.placeholder}" 
+                            class="w-full px-3 py-2 bg-slate-950 border-2 border-slate-800 rounded-xl text-slate-100 focus:outline-none focus:border-amber-500 font-mono font-bold text-sm shadow-inner">
+                    </div>`;
+            });
+            document.getElementById("calcModal").classList.remove("hidden");
+            if (window.MathJax && window.MathJax.typesetPromise) { window.MathJax.typesetPromise([exprBox]); }
+        }
+
+        function closeCalculator() { document.getElementById("calcModal").classList.add("hidden"); activeFormulaId = null; }
+
+        function calculateResult() {
+            const current = formulaDatabase.find(f => f.id === activeFormulaId);
+            if (!current) return;
+
+            const values = {}; let isComplete = true;
+            current.inputs.forEach(inp => {
+                const val = document.getElementById(`input-${inp.id}`).value;
+                if (val === "") isComplete = false;
+                values[inp.id] = parseFloat(val);
+            });
+
+            if (!isComplete) { alert("Harap masukkan seluruh variabel parameter laboratorium!"); return; }
+
+            const output = current.calc(values);
+            const rounded = Number(output.toFixed(4));
+            const logs = current.interpret ? current.interpret(values, rounded) : { status: "aman", msg: "Kalkulasi modul komputasi stabil terukur." };
+
+            const resBorderBox = document.getElementById("resultBorderBox");
+            const resTitleLabel = document.getElementById("resultTitleLabel");
+            const calcOut = document.getElementById("calcOutput");
+
+            resBorderBox.className = "bg-slate-950 p-4 rounded-xl border-2 shadow-inner transition-colors";
+            
+            if (logs.status === "kritis") {
+                calcOut.className = "text-xl sm:text-2xl font-mono font-black text-orange-500 drop-shadow-[0_0_6px_rgba(249,115,22,0.4)]";
+                resBorderBox.classList.add("border-orange-500");
+                resTitleLabel.className = "text-[11px] text-orange-500 font-bold uppercase tracking-wider block mb-1";
+                calcOut.innerHTML = `${rounded} ${current.unit} <span class="text-xs border border-orange-500/40 px-2 py-0.5 rounded bg-orange-950/20 font-sans uppercase font-black tracking-wide">(KRITIS)</span>`;
+            } else if (logs.status === "bahaya") {
+                calcOut.className = "text-xl sm:text-2xl font-mono font-black text-red-500 drop-shadow-[0_0_6px_rgba(239,68,68,0.4)]";
+                resBorderBox.classList.add("border-red-500");
+                resTitleLabel.className = "text-[11px] text-red-500 font-bold uppercase tracking-wider block mb-1";
+                calcOut.innerHTML = `${rounded} ${current.unit} <span class="text-xs border border-red-500/40 px-2 py-0.5 rounded bg-red-950/20 font-sans uppercase font-black tracking-wide">(ALARM BAHAYA / TIDAK AMAN)</span>`;
+            } else {
+                calcOut.className = "text-xl sm:text-2xl font-mono font-black text-emerald-400";
+                resBorderBox.classList.add("border-emerald-500");
+                resTitleLabel.className = "text-[11px] text-emerald-400 font-bold uppercase tracking-wider block mb-1";
+                calcOut.innerHTML = `${rounded} ${current.unit} <span class="text-xs border border-emerald-500/30 px-2 py-0.5 rounded bg-emerald-950/20 font-sans font-bold tracking-wide">(AMAN)</span>`;
+            }
+
+            document.getElementById("logInputMeaning").innerHTML = `<strong>&bull; Log Input Transmisi:</strong> Komputasi mengikat nilai pengujian lapangan terstruktur.`;
+            document.getElementById("logKeyPoints").innerHTML = `<strong>&bull; Poin Evaluasi Mekanika:</strong> Peninjauan numerik melahirkan resultan akhir sebesar ${rounded} ${current.unit || 'unit'}.`;
+            
+            const advBox = document.getElementById("logAdviceConclusion");
+            advBox.innerHTML = `<strong><i class="fa-solid fa-clipboard-check mr-1"></i> Rekomendasi Mitigasi Teknis Lapangan:</strong><br>${logs.msg}`;
+            if(logs.status === 'aman') advBox.className = "p-3 bg-emerald-950/40 text-emerald-400 border border-emerald-500/40 rounded-xl mt-2 font-bold leading-relaxed";
+            else advBox.className = "p-3 bg-red-950/40 text-red-400 border border-red-500/50 rounded-xl mt-2 font-black leading-relaxed";
+
+            document.getElementById("resultBox").classList.remove("hidden");
+
+            // SIMPAN KE LOGS HISTORI PERHITUNGAN DAN UPDATE TAMPILAN
+            appendCalculationLog(current.title, rounded, current.unit, logs.status);
+        }
+
+        // HISTORY HANDLING
+        function appendCalculationLog(title, value, unit, status) {
+            const timeStr = new Date().toLocaleTimeString('id-ID');
+            let colorCls = "text-emerald-400 border-emerald-900 bg-emerald-950/20";
+            if(status === 'kritis') colorCls = "text-orange-400 border-orange-900 bg-orange-950/20";
+            if(status === 'bahaya') colorCls = "text-red-400 border-red-900 bg-red-950/20";
+
+            const logObject = { title, value, unit, timeStr, colorCls, status };
+            localCalculationLogs.unshift(logObject);
+
+            updateHistoryPanels();
+        }
+
+        function updateHistoryPanels() {
+            const mainView = document.getElementById("mainHistoryLogs");
+            const botView = document.getElementById("botHistoryLogs");
+
+            if(localCalculationLogs.length === 0) {
+                mainView.innerHTML = `<div class="text-center py-6 text-slate-500 font-bold italic">Belum ada aktivitas kalkulasi numerik terdaftar.</div>`;
+                botView.innerHTML = `<div class="italic text-slate-600 text-center text-[10px]">Belum ada kalkulasi riwayat aktif.</div>`;
+                return;
+            }
+
+            let mainHTML = "";
+            let botHTML = "";
+
+            localCalculationLogs.forEach(log => {
+                mainHTML += `
+                    <div class="p-3 border rounded-xl flex justify-between items-center ${log.colorCls} font-mono transition-all">
+                        <div>
+                            <span class="font-black text-xs sm:text-sm text-white">${log.title}</span>
+                            <p class="text-[11px] text-slate-400 mt-0.5">Waktu Komputasi: ${log.timeStr} WIB | Status: <span class="font-black uppercase">${log.status}</span></p>
+                        </div>
+                        <div class="text-right font-black text-sm sm:text-base">${log.value} ${log.unit}</div>
+                    </div>`;
+                
+                botHTML += `
+                    <div class="flex justify-between text-[10px] border-b border-slate-800 pb-0.5 mb-0.5 ${log.colorCls.split(' ')[0]}">
+                        <span>&bull; ${log.title.substring(0, 18)}..</span>
+                        <span class="font-bold">${log.value}</span>
+                    </div>`;
+            });
+
+            mainView.innerHTML = mainHTML;
+            botView.innerHTML = botHTML;
+        }
+
+        function clearAllHistory() {
+            localCalculationLogs = [];
+            updateHistoryPanels();
+        }
+
+        // COGNITIVE CHATBOT INTEGRATION CONTROLS (TANPA TANDA $)
+        function toggleChatWindow() {
+            const win = document.getElementById('chatWindow');
+            win.classList.toggle('hidden'); win.classList.toggle('flex');
+        }
+
+        function sendChatShortcut(text) {
+            document.getElementById("chatInput").value = text;
+            executeBotLogics(text);
+        }
+
+        function handleChatSubmit(e) {
+            e.preventDefault();
+            const inp = document.getElementById("chatInput");
+            if(!inp.value.trim()) return;
+            executeBotLogics(inp.value.trim());
+        }
+
+        function executeBotLogics(query) {
+            const container = document.getElementById("chatMessages");
+            container.innerHTML += `
+                <div class="bg-amber-500 text-slate-950 p-2.5 rounded-xl font-sans font-bold self-end max-w-[85%] ml-auto border-2 border-amber-400 text-xs sm:text-sm">
+                    ${query}
+                </div>`;
+            
+            let clean = query.toLowerCase();
+            let headingHTML = `<span class="text-xs block font-black mb-1.5 border-b pb-1 uppercase font-tech tracking-wider`;
+            let answer = "Maaf, parameter komputasi siber tidak dikenali. Silakan gunakan tombol *shortcut* atau ajukan pertanyaan spesifik seputar kriteria geoteknik kritis.";
+
+            // Tanda $ dihilangkan sepenuhnya dari semua jawaban di bawah ini sesuai instruksi baru
+            if(clean.includes("fos") || clean.includes("lereng")) {
+                answer = `${headingHTML} text-orange-400 border-orange-500/30"><i class="fa-solid fa-chart-line"></i> Kriteria &amp; Limit Kritis FOS Lereng</span>
+                Evaluasi nilai <strong>Factor of Safety (FOS)</strong> adalah rasio penentu kestabilan lereng subsoil. 
+                Batas ambang <strong>1.0 &le; FOS &lt; 1.5</strong> dinonaktifkan sebagai zona aman karena masuk kondisi Kritis, dan jika <strong>FOS &lt; 1.0</strong> dikategorikan Bahaya longsor runtuh secara struktural lapangan.`;
+            } else if(clean.includes("boiling") || clean.includes("piping") || clean.includes("rembesan")) {
+                answer = `${headingHTML} text-cyan-400 border-cyan-500/30"><i class="fa-solid fa-water"></i> Teori Sand Boiling &amp; Piping Hidrolik</span>
+                Kegagalan <strong>Sand Boiling / Piping Internal</strong> terjadi saat nilai gradien hidrolik aktual tanah (i) melampaui kemampuan gradien kritis (ic). 
+                Ambang batas <strong>i &ge; 0.75</strong> dikategorikan sebagai kondisi Kritis awal, dan jika nilai mencapai <strong>i &ge; 1.0</strong> dipastikan memicu terjadinya Sand Boiling merusak struktural.`;
+            } else if(clean.includes("penurunan") || clean.includes("lempung") || clean.includes("sc")) {
+                answer = `${headingHTML} text-purple-400 border-purple-500/30"><i class="fa-solid fa-arrow-down-long"></i> Defleksi Batas Penurunan Lempung</span>
+                Penurunan konsolidasi primer (Sc) mengontrol tingkat kemampatan tanah lempung jenuh air akibat disipasi tekanan air pori. 
+                Batas ambang ijin maksimal yang diperbolehkan adalah <strong>50 mm</strong>. Defleksi di atas rentang 50 mm dinilai Kritis tinggi memicu keretakan struktural gedung atas.`;
+            } else if(clean.includes("programmer") || clean.includes("creator") || clean.includes("pengembang") || clean.includes("data programmer")) {
+                answer = `${headingHTML} text-fuchsia-400 border-fuchsia-500/30"><i class="fa-solid fa-id-card-clip animate-pulse"></i> IDENTITAS DEVELOPER PLATFORM</span>
+                Sistem dasbor 20 formula inti geoteknik ini dirancang dan dikembangkan penuh oleh:<br><br>
+                <div class="bg-slate-950 p-3 rounded-xl border border-fuchsia-500/40 space-y-2 font-sans font-bold text-xs text-left">
+                    <p class="text-white font-tech tracking-wide"><i class="fa-solid fa-user-gear text-amber-500 mr-1"></i> Mohamad Hartadi (Adi)</p>
+                    <p class="text-slate-400 text-[11px] font-mono font-medium leading-relaxed">&bull; Geotechnical Analyst &amp; Software Architecture Firm PT. Indra Karya.</p>
+                    <div class="pt-1.5 border-t border-slate-800 space-y-1 font-mono text-[11px]">
+                        <a href="https://www.facebook.com/m.hartadi" target="_blank" class="block text-cyan-400 hover:underline"><i class="fa-brands fa-facebook text-sm mr-1"></i> facebook.com/m.hartadi</a>
+                        <a href="https://newbieonline7.blogspot.com/" target="_blank" class="block text-amber-500 hover:underline"><i class="fa-solid fa-globe text-sm mr-1"></i> newbieonline7.blogspot.com</a>
+                        <a href="https://wa.me/6282231036047" target="_blank" class="block text-emerald-400 hover:underline"><i class="fa-brands fa-whatsapp text-sm mr-1"></i> Chat WhatsApp: 082231036047</a>
+                    </div>
+                </div>`;
+            }
+
+            setTimeout(() => {
+                container.innerHTML += `<div class="bg-slate-900/90 p-3 rounded-xl border border-slate-700 max-w-[85%] leading-relaxed text-xs sm:text-sm text-slate-100 text-justify">${answer}</div>`;
+                container.scrollTop = container.scrollHeight;
+            }, 300);
+            document.getElementById("chatInput").value = "";
+        }
+
+        // DRAGGABLE SETUPS
+        const panel = document.getElementById("draggablePanel");
+        const handle = document.getElementById("dragHandle");
+        let isDragging = false, startX, startY, initX, initY;
+
+        if (handle && panel) {
+            handle.addEventListener("mousedown", (e) => {
+                isDragging = true; startX = e.clientX; startY = e.clientY;
+                initX = panel.offsetLeft; initY = panel.offsetTop; e.preventDefault();
+            });
+            document.addEventListener("mousemove", (e) => {
+                if (!isDragging) return;
+                panel.style.left = (initX + (e.clientX - startX)) + "px";
+                panel.style.top = (initY + (e.clientY - startY)) + "px";
+                panel.style.right = "auto"; panel.style.bottom = "auto";
+            });
+            document.addEventListener("mouseup", () => { isDragging = false; });
+        }
+
+        function openCreatorModal() { document.getElementById('creatorModal').classList.remove('hidden'); }
+        function closeCreatorModal() { document.getElementById('creatorModal').classList.add('hidden'); }
+        function openHelpModal() { document.getElementById('helpModal').classList.remove('hidden'); }
+        function closeHelpModal() { document.getElementById('helpModal').classList.add('hidden'); }
+    </script>
+</body>
+</html>
